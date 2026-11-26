@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="layout">
+  <section class="composer" aria-labelledby="composer-title">
+    <h2 id="composer-title">Pin a note</h2>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('main.create_note') }}">
+      <label for="author">Your name</label>
+      <input id="author" name="author" maxlength="50" value="{{ author or '' }}" autocomplete="name" required>
+
+      <label for="body">Note</label>
+      <textarea id="body" name="body" maxlength="500" rows="4" required>{{ body or '' }}</textarea>
+
+      <button type="submit">Pin note</button>
+    </form>
+  </section>
+
+  <section class="board" aria-label="Notes">
+    {% if notes %}
+      <ul class="notes">
+        {% for note in notes %}
+          <li class="note">
+            <p class="note-body">{{ note.body }}</p>
+            <p class="note-meta">{{ note.author }}, {{ note.created_at.strftime("%d %b %Y, %H:%M") }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">The board is empty. Pin the first note.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
