@@ -1,7 +1,6 @@
 """PostgreSQL access: one connection per request, plain SQL."""
 
 import psycopg
-import time
 from flask import Flask, current_app, g
 from psycopg.rows import dict_row
 
