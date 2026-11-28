@@ -14,18 +14,18 @@ CREATE TABLE IF NOT EXISTS notes (
 )
 """
 
-def init_app(app: Flask) -> None:
-    app.teardown_appcontext(close_db)
-    with app.app_context():
-        for attempt in range(1, 11):
-            try:
-                init_db()
-                break
-            except psycopg.OperationalError as exc:
-                if attempt == 10:
-                    raise
-                app.logger.warning("Database not ready (attempt %s/10): %s", attempt, exc)
-                time.sleep(2)
+# def init_app(app: Flask) -> None:
+#     app.teardown_appcontext(close_db)
+#     with app.app_context():
+#         for attempt in range(1, 11):
+#             try:
+#                 init_db()
+#                 break
+#             except psycopg.OperationalError as exc:
+#                 if attempt == 10:
+#                     raise
+#                 app.logger.warning("Database not ready (attempt %s/10): %s", attempt, exc)
+#                 time.sleep(2)
 
 
 def get_db() -> psycopg.Connection:
